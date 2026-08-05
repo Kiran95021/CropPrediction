@@ -1,0 +1,8 @@
+{% extends 'base.html' %}{% block title %}CropWise | Crop Recommendation{% endblock %}{% block content %}
+<section class="hero"><p class="eyebrow">SMART AGRICULTURE</p><h1>Find the right crop for your field.</h1><p>Enter your soil nutrients and weather conditions for a machine-learning recommendation.</p></section>
+<section class="card"><h2>Field parameters</h2><p class="muted">Use a soil-test report where possible. All fields are required.</p><form action="{{ url_for('predict') }}" method="post" id="prediction-form"><div class="grid">
+{% set fields=[('N','Nitrogen (N)','0–200'),('P','Phosphorus (P)','0–200'),('K','Potassium (K)','0–250'),('temperature','Temperature (°C)','0–60'),('humidity','Humidity (%)','0–100'),('ph','pH value','0–14'),('rainfall','Rainfall (mm)','0–500')] %}
+{% for name,label,hint in fields %}<label>{{ label }}<input type="number" name="{{ name }}" min="0" max="{{ '14' if name == 'ph' else ('100' if name == 'humidity' else ('500' if name == 'rainfall' else ('60' if name == 'temperature' else ('250' if name == 'K' else '200')))) }}" step="any" required placeholder="{{ hint }}"></label>{% endfor %}
+</div><button type="submit"><span class="button-text">Recommend crop</span><span class="spinner" hidden></span></button></form></section>
+<p class="sample">Sample: N 90, P 42, K 43, temperature 20.9, humidity 82, pH 6.5, rainfall 202.9 → Rice</p>
+{% endblock %}
